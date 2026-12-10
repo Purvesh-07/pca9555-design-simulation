@@ -4,10 +4,10 @@ module tb_pca9555;
 
 parameter QTR = 625;
 
-parameter ADDR0 = 7'h20;
-parameter ADDR1 = 7'h25;
+localparam [6:0] ADDR0 = 7'h20;
+localparam [6:0] ADDR1 = 7'h25;
 
-reg clk;
+reg clk = 0;
 reg rst_n;
 
 reg scl_r;
@@ -76,7 +76,6 @@ initial
 begin
     tests = 0;
     errors = 0;
-    clk = 0;
 end
 
 task check8;
@@ -828,7 +827,7 @@ begin
 
         write_reg(ADDR0,
                   3'd3,
-                  8'h10+r);
+                  8'h10 + r[7:0]);
 
         read_reg(ADDR0,
                  3'd3,
@@ -836,7 +835,7 @@ begin
 
         check8("BACK TO BACK",
                rd,
-               8'h10+r);
+               8'h10 + r[7:0]);
 
     end
 
